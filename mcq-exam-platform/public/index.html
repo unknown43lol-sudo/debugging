@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>MCQ Exam - Participant Entry</title>
+    <link rel="stylesheet" href="styles/main.css">
+</head>
+<body>
+    <div class="container" style="max-width: 500px;">
+        <header style="text-align: center;">
+            <h1>Participant Entry</h1>
+            <p>Enter your team's details to begin. By default, this is for a team of two.</p>
+        </header>
+        
+        <main>
+            <form id="team-entry-form">
+                <!-- Student 1 Details (Always visible) -->
+                <div class="form-group">
+                    <label for="s1_name">Student 1 Name</label>
+                    <input type="text" id="s1_name" required>
+                </div>
+                <div class="form-group">
+                    <label for="s1_regno">Student 1 Register Number</label>
+                    <input type="text" id="s1_regno" required>
+                </div>
+                
+                <!-- Student 2 Details (Visible by default) -->
+                <div id="student2-details">
+                    <hr style="margin: 20px 0;">
+                    <div class="form-group">
+                        <label for="s2_name">Student 2 Name</label>
+                        <input type="text" id="s2_name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="s2_regno">Student 2 Register Number</label>
+                        <input type="text" id="s2_regno" required>
+                    </div>
+                </div>
+
+                <!-- Class & Section (Common for the team) -->
+                <div class="form-group">
+                    <label for="class_sec">Class & Section</label>
+                    <input type="text" id="class_sec" placeholder="e.g., 12th B" required>
+                </div>
+                
+                <hr style="margin: 20px 0;">
+
+                <!-- Checkbox to switch to single participant mode -->
+                <div class="form-group" style="display: flex; align-items: center;">
+                    <input type="checkbox" id="is-single-checkbox" style="width: auto; margin-right: 10px;">
+                    <label for="is-single-checkbox" style="margin: 0;">Registering as a single participant?</label>
+                </div>
+
+                <button type="submit">Proceed</button>
+            </form>
+            <div style="text-align: center; margin-top: 20px;">
+                <a href="/leaderboard.html"><button class="secondary">View Leaderboard</button></a>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        const isSingleCheckbox = document.getElementById('is-single-checkbox');
+        const student2DetailsDiv = document.getElementById('student2-details');
+        const student2NameInput = document.getElementById('s2_name');
+        const student2RegNoInput = document.getElementById('s2_regno');
+
+        // This event listener handles the UI change for the checkbox
+        isSingleCheckbox.addEventListener('change', () => {
+            if (isSingleCheckbox.checked) {
+                // If single participant, hide Student 2 fields and make them not required
+                student2DetailsDiv.style.display = 'none';
+                student2NameInput.required = false;
+                student2RegNoInput.required = false;
+            } else {
+                // If team of two, show Student 2 fields and make them required
+                student2DetailsDiv.style.display = 'block';
+                student2NameInput.required = true;
+                student2RegNoInput.required = true;
+            }
+        });
+
+        // This event listener handles the form submission and all validation
+        document.getElementById('team-entry-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const s1Name = document.getElementById('s1_name').value.trim();
+            const s1RegNo = document.getElementById('s1_regno').value.trim();
+            const classSec = document.getElementById('class_sec').value.trim();
+
+            // 1. Check for Admin Credentials first
+            if (s1Name === "Ace" && s1RegNo === "1" && classSec === "Admin") {
+                window.location.href = '/admin/dashboard.html';
+                return; // Stop the function here
+            }
+            
+            // 2. Prepare the details object for a participant/team
+            const participantDetails = {
+                student1Name: s1Name,
+                student1RegNo: s1RegNo,
+                classAndSec: classSec,
+                student2Name: null, // Default to null
+                student2RegNo: null,
+            };
+
+            // 3. If it's a team, get and validate Student 2 details
+            if (isSingleCheckbox.checked === false) { 
+                const s2Name = document.getElementById('s2_name').value.trim();
+                const s2RegNo = document.getElementById('s2_regno').value.trim();
+                
+                // Validate that the registration numbers are not the same
+                if (s1RegNo === s2RegNo && s1RegNo !== '') {
+                    alert("Error: Student 1 and Student 2 cannot have the same registration number.");
+                    return; // Stop the submission
+                }
+                
+                participantDetails.student2Name = s2Name;
+                participantDetails.student2RegNo = s2RegNo;
+            }
+
+            // 4. If all validations pass, save to localStorage and redirect
+            localStorage.setItem('teamDetails', JSON.stringify(participantDetails));
+            window.location.href = '/dashboard.html';
+        });
+    </script>
+</body>
+</html>

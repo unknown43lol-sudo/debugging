@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Global Leaderboard</title>
+    <link rel="stylesheet" href="styles/main.css" />
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <h1>Global Exam Leaderboard</h1>
+        <a href="/index.html"
+          ><button class="secondary">Back to Home</button></a
+        >
+      </header>
+      <main>
+        <table id="leaderboard-table">
+          <thead>
+            <tr>
+              <th>Rank</th>
+              <th>Participant(s)</th>
+              <th>Register Number(s)</th>
+              <th>Class</th>
+              <th>Exam</th>
+              <th>Score</th>
+            </tr>
+          </thead>
+          <tbody id="leaderboard-body">
+            <tr>
+              <td colspan="6">Loading results...</td>
+            </tr>
+          </tbody>
+        </table>
+      </main>
+    </div>
+    <script src="leaderboard.js"></script>
+  </body>
+</html>

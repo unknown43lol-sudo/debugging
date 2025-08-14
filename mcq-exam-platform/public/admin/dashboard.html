@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="../styles/main.css">
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+    <div class="admin-container">
+        <header class="admin-header">
+            <h1>Admin Panel</h1>
+            <button id="logout-btn" class="secondary">Logout</button>
+        </header>
+
+        <main class="admin-main">
+            <!-- Section 1: Manage Exams -->
+            <section class="card">
+                <h2>Manage Exams</h2>
+                <form id="create-exam-form">
+                    <h3>Create New Exam</h3>
+                    <div class="form-group">
+                        <label for="exam-title">Exam Title</label>
+                        <input type="text" id="exam-title" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="exam-duration">Duration (Minutes)</label>
+                        <input type="number" id="exam-duration" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="exam-questions">Select Questions (Ctrl+Click for multiple)</label>
+                        <select id="exam-questions" multiple required size="5">
+                            <option disabled>Please add questions first...</option>
+                        </select>
+                    </div>
+                    <button type="submit">Create Exam</button>
+                </form>
+                <div id="exam-list-container">
+                    <h3>Existing Exams</h3>
+                    <div id="exam-list-table-wrapper">
+                        <p>Loading exams...</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 2: Manage Questions -->
+            <section class="card">
+                <h2>Manage Questions</h2>
+                <form id="create-question-form">
+                    <h3>Add New Question</h3>
+                    <div class="form-group">
+                        <label for="q-text">Question Text</label>
+                        <textarea id="q-text" rows="3" required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>Options (Correct answer first)</label>
+                        <input type="text" id="q-option-correct" placeholder="Correct Answer" required>
+                        <input type="text" id="q-option-2" placeholder="Option 2" required>
+                        <input type="text" id="q-option-3" placeholder="Option 3" required>
+                        <input type="text" id="q-option-4" placeholder="Option 4" required>
+                    </div>
+                    <button type="submit">Add Question</button>
+                </form>
+                <div id="question-bank">
+                    <h3>Question Bank</h3>
+                    <div id="question-list-container">
+                        <p>Loading questions...</p>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Section 3: View Results -->
+            <section class="card" id="results-section">
+                <h2>View Exam Results</h2>
+                <form id="view-results-form">
+                    <div class="form-group">
+                        <label for="results-exam-select">Select Exam to View</label>
+                        <select id="results-exam-select" required></select>
+                    </div>
+                    <button type="submit">View Results</button>
+                    <button type="button" id="export-csv-btn">Export to CSV</button>
+                </form>
+                
+                <!-- NEW CONTAINER FOR ANALYTICS -->
+                <div id="exam-analytics-container" class="analytics-grid" style="display: none; margin-top: 20px;">
+                    <!-- Analytics cards will be injected here -->
+                </div>
+                
+                <div id="results-display">
+                    <!-- The results table will be injected here -->
+                </div>
+            </section>
+        </main>
+    </div>
+    <script src="admin.js"></script>
+</body>
+</html>

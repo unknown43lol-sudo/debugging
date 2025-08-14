@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Exam in Progress</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="student.css"> <!-- For specific exam styles -->
+</head>
+<body>
+    <!-- Initial modal shown before the exam starts -->
+    <div id="exam-start-modal">
+        <h2>Exam Instructions</h2>
+        <p>This exam must be taken in full-screen mode.</p>
+        <p>Switching tabs or exiting full-screen will result in warnings. After 3 warnings, your exam will be automatically submitted.</p>
+        <button id="start-exam-btn" type="button">Start Exam in Full-Screen</button>
+    </div>
+
+    <!-- Main exam container, hidden by default -->
+    <div id="exam-container" style="display:none;">
+        <div class="exam-header">
+            <h1 id="exam-title"></h1>
+            <div id="timer"></div>
+            <div id="progress-bar-container">
+                <div id="progress-bar"></div>
+            </div>
+        </div>
+        <!-- This is where the question text and options will be injected -->
+        <div id="question-container">
+            <p>Loading question...</p>
+        </div>
+        <div class="navigation-buttons">
+            <button id="prev-btn" type="button">Previous</button>
+            <button id="next-btn" type="button">Next</button>
+            <button id="submit-btn" type="button" class="secondary">Submit Exam</button>
+        </div>
+    </div>
+    
+    <!-- NO SweetAlert script needed. We only need our own script. -->
+    <script src="exam.js"></script>
+</body>
+</html>

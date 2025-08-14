@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Participant Dashboard</title>
+    <link rel="stylesheet" href="styles/main.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Welcome, <span id="student-name">Participant</span>!</h1>
+            <button id="logout-btn" class="secondary">Change Team / Exit</button>
+        </header>
+        
+        <main>
+            <section id="available-exams">
+                <div class="section-header">
+                    <h2>Available Exams</h2>
+                    <button id="refresh-exams-btn" class="secondary">Refresh List</button>
+                </div>
+                <!-- The list of exams will be injected here. Note the ID. -->
+                <div id="exam-list-container">
+                    <p>Loading exams...</p>
+                </div>
+            </section>
+            
+            <!-- This section is hidden but kept in the HTML for structure -->
+            <section id="my-results" style="display: none;">
+                <h2>My Past Results</h2>
+                <div id="results-list"></div>
+            </section>
+        </main>
+    </div>
+    <script src="dashboard.js"></script>
+</body>
+</html>
